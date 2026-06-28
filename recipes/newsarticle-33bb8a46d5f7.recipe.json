@@ -1,0 +1,240 @@
+{
+  "a3nodes": [],
+  "artifact_kind": "flat-json",
+  "contract": {
+    "doc": "Default contract matching the original 5-field behavior.",
+    "fields": {
+      "author": {
+        "action": null,
+        "delimiter": null,
+        "description": "The name of the article author or byline",
+        "frozen": false,
+        "python_type": "str",
+        "required": true,
+        "selector": null,
+        "yosoi_type": "author"
+      },
+      "body_text": {
+        "action": null,
+        "delimiter": null,
+        "description": "The main body text of the article",
+        "frozen": false,
+        "python_type": "str",
+        "required": true,
+        "selector": null,
+        "yosoi_type": "body_text"
+      },
+      "date": {
+        "action": null,
+        "delimiter": null,
+        "description": "The publication date of the article",
+        "frozen": false,
+        "python_type": "str",
+        "required": true,
+        "selector": null,
+        "yosoi_type": "datetime"
+      },
+      "headline": {
+        "action": null,
+        "delimiter": null,
+        "description": "The main headline of the article",
+        "frozen": false,
+        "python_type": "str",
+        "required": true,
+        "selector": null,
+        "yosoi_type": "title"
+      },
+      "related_content": {
+        "action": null,
+        "delimiter": null,
+        "description": "Links to related or recommended articles",
+        "frozen": false,
+        "python_type": "str",
+        "required": true,
+        "selector": null,
+        "yosoi_type": "related_content"
+      }
+    },
+    "name": "NewsArticle",
+    "nested": {},
+    "root": null,
+    "schema_version": 1,
+    "validators": null
+  },
+  "metadata": {
+    "created_at": "2026-06-28T13:02:59.805620Z",
+    "created_by": "yosoi recipe mint",
+    "domain_scope": [
+      "qscrape.dev"
+    ],
+    "name": "NewsArticle",
+    "notes": null,
+    "url_patterns": [],
+    "yosoi_min": null
+  },
+  "recipe_id": "sha256:33bb8a46d5f7eff78838d07c3a036f5bfc10655cadbbc4d90743f5de0ca7c326",
+  "schema_version": "yosoi.recipe.v1",
+  "selectors": {
+    "qscrape.dev": {
+      "domain": "qscrape.dev",
+      "snapshots": {
+        "author": {
+          "discovered_at": "2026-06-27T14:17:46.163280Z",
+          "discovery_field_coverage": {},
+          "discovery_record_count": null,
+          "failure_count": 2,
+          "fallback": {
+            "type": "css",
+            "value": "table.grid-view tr[data-id] td:nth-child(4)"
+          },
+          "last_failed_at": "2026-06-28T12:48:51.500483Z",
+          "last_verified_at": "2026-06-27T14:18:20.711344Z",
+          "parent_root": null,
+          "primary": {
+            "type": "css",
+            "value": "#articlesGrid tr[data-id] > td:nth-child(4)"
+          },
+          "root": null,
+          "source": "discovered",
+          "status": "active",
+          "status_reason": null,
+          "tertiary": {
+            "type": "css",
+            "value": "tr[data-id] td:nth-of-type(4)"
+          }
+        },
+        "body_text": {
+          "discovered_at": "2026-06-27T14:17:46.163280Z",
+          "discovery_field_coverage": {},
+          "discovery_record_count": null,
+          "failure_count": 2,
+          "fallback": {
+            "type": "css",
+            "value": "table.grid-view tr[data-id] > td:nth-child(3)"
+          },
+          "last_failed_at": "2026-06-28T12:48:51.515015Z",
+          "last_verified_at": "2026-06-27T14:18:20.729940Z",
+          "parent_root": null,
+          "primary": {
+            "type": "css",
+            "value": "table.grid-view tr[data-id] > td:nth-child(3)::attr(data-excerpt)"
+          },
+          "root": null,
+          "source": "discovered",
+          "status": "active",
+          "status_reason": null,
+          "tertiary": null
+        },
+        "date": {
+          "discovered_at": "2026-06-27T14:17:46.163280Z",
+          "discovery_field_coverage": {},
+          "discovery_record_count": null,
+          "failure_count": 2,
+          "fallback": {
+            "type": "css",
+            "value": "tr[data-published] td:first-child"
+          },
+          "last_failed_at": "2026-06-28T12:48:51.527261Z",
+          "last_verified_at": "2026-06-27T14:18:20.745601Z",
+          "parent_root": null,
+          "primary": {
+            "type": "css",
+            "value": "td:first-child"
+          },
+          "root": {
+            "type": "css",
+            "value": "#articlesGrid tr[data-id]"
+          },
+          "source": "discovered",
+          "status": "active",
+          "status_reason": null,
+          "tertiary": {
+            "type": "css",
+            "value": ".grid-view tr > td:first-child"
+          }
+        },
+        "headline": {
+          "discovered_at": "2026-06-27T13:48:34.982791Z",
+          "discovery_field_coverage": {},
+          "discovery_record_count": null,
+          "failure_count": 0,
+          "fallback": {
+            "type": "css",
+            "value": ".pageTitle"
+          },
+          "last_failed_at": null,
+          "last_verified_at": "2026-06-27T14:10:56.311421Z",
+          "parent_root": null,
+          "primary": {
+            "type": "css",
+            "value": "#articleTitle"
+          },
+          "root": null,
+          "source": "discovered",
+          "status": "active",
+          "status_reason": null,
+          "tertiary": {
+            "type": "css",
+            "value": ".breadcrumbs span:last-of-type"
+          }
+        },
+        "related_content": {
+          "discovered_at": "2026-06-27T14:17:46.163280Z",
+          "discovery_field_coverage": {},
+          "discovery_record_count": null,
+          "failure_count": 2,
+          "fallback": {
+            "type": "css",
+            "value": ".tickerItem a[href]"
+          },
+          "last_failed_at": "2026-06-28T12:48:51.551561Z",
+          "last_verified_at": "2026-06-27T14:18:20.780657Z",
+          "parent_root": null,
+          "primary": {
+            "type": "css",
+            "value": "a.tickerLink[data-article-id]"
+          },
+          "root": null,
+          "source": "discovered",
+          "status": "active",
+          "status_reason": null,
+          "tertiary": {
+            "type": "css",
+            "value": "null"
+          }
+        },
+        "root": {
+          "discovered_at": "2026-06-27T14:17:46.163280Z",
+          "discovery_field_coverage": {},
+          "discovery_record_count": null,
+          "failure_count": 2,
+          "fallback": null,
+          "last_failed_at": "2026-06-28T12:48:51.563307Z",
+          "last_verified_at": "2026-06-27T14:18:20.798425Z",
+          "parent_root": null,
+          "primary": {
+            "type": "css",
+            "value": "#articlesGrid > tr"
+          },
+          "root": {
+            "type": "css",
+            "value": ".grid-view"
+          },
+          "source": "discovered",
+          "status": "active",
+          "status_reason": null,
+          "tertiary": {
+            "type": "css",
+            "value": "table[border=\"1\"] > tr"
+          }
+        }
+      },
+      "url": "https://qscrape.dev/"
+    }
+  },
+  "validation": {
+    "expected_shape": {},
+    "fixture_urls": [],
+    "summary": {}
+  }
+}
