@@ -1,0 +1,262 @@
+{
+  "instructions": [
+    "Yosoi recipe JSON. JSON does not support comments; these instructions are data, not identity.",
+    "Inspect: yosoi recipe inspect <this-file>",
+    "Verify: yosoi recipe check <this-file> --recipe-id v1:sha256:c1c46a803401b1d0ab79352004e329d35f53a9fd5910f5d29430868e02baa15b",
+    "Install locally: yosoi recipe install <this-file>",
+    "Publish to GitHub: yosoi recipe publish <this-file> -r OWNER/REPO",
+    "Publish to secret/unlisted Gist: yosoi recipe publish <this-file> --gist",
+    "Remote install: yosoi recipe install <raw-url-or-gh-ref> --recipe-id v1:sha256:c1c46a803401b1d0ab79352004e329d35f53a9fd5910f5d29430868e02baa15b"
+  ],
+  "recipe_id": "v1:sha256:c1c46a803401b1d0ab79352004e329d35f53a9fd5910f5d29430868e02baa15b",
+  "contract": {
+    "doc": "Contract for e-commerce product pages.",
+    "fields": {
+      "availability": {
+        "action": null,
+        "delimiter": null,
+        "description": "Stock status (e.g. \"In Stock\", \"Out of Stock\")",
+        "frozen": false,
+        "python_type": "str",
+        "required": true,
+        "selector": null,
+        "yosoi_type": null
+      },
+      "description": {
+        "action": null,
+        "delimiter": null,
+        "description": "Product description or summary",
+        "frozen": false,
+        "python_type": "str",
+        "required": true,
+        "selector": null,
+        "yosoi_type": "body_text"
+      },
+      "name": {
+        "action": null,
+        "delimiter": null,
+        "description": "Product name or title",
+        "frozen": false,
+        "python_type": "str",
+        "required": true,
+        "selector": null,
+        "yosoi_type": "title"
+      },
+      "price": {
+        "action": null,
+        "delimiter": null,
+        "description": "Product price (including currency symbol)",
+        "frozen": false,
+        "python_type": "float",
+        "required": false,
+        "selector": null,
+        "yosoi_type": "price"
+      },
+      "rating": {
+        "action": null,
+        "delimiter": null,
+        "description": "Star rating or review score (numeric, e.g. 4.2)",
+        "frozen": false,
+        "python_type": "float",
+        "required": false,
+        "selector": null,
+        "yosoi_type": "rating"
+      },
+      "reviews_count": {
+        "action": null,
+        "delimiter": null,
+        "description": "Number of reviews or ratings",
+        "frozen": false,
+        "python_type": "int",
+        "required": false,
+        "selector": null,
+        "yosoi_type": null
+      }
+    },
+    "name": "Product",
+    "nested": {},
+    "root": null,
+    "schema_version": 1,
+    "validators": null
+  },
+  "selectors": {
+    "qscrape.dev": {
+      "snapshots": {
+        "availability": {
+          "discovered_at": "2026-06-27T14:21:03.418350Z",
+          "discovery_field_coverage": {},
+          "discovery_record_count": null,
+          "failure_count": 14,
+          "fallback": null,
+          "last_failed_at": "2026-06-28T13:32:23.040922Z",
+          "last_verified_at": "2026-06-27T14:21:03.418350Z",
+          "parent_root": null,
+          "primary": {
+            "type": "css",
+            "value": "vm-shield"
+          },
+          "root": {
+            "type": "css",
+            "value": "main.h"
+          },
+          "source": "discovered",
+          "status": "active",
+          "status_reason": null,
+          "tertiary": null
+        },
+        "description": {
+          "discovered_at": "2026-06-27T14:21:03.418350Z",
+          "discovery_field_coverage": {},
+          "discovery_record_count": null,
+          "failure_count": 14,
+          "fallback": null,
+          "last_failed_at": "2026-06-28T13:32:23.056747Z",
+          "last_verified_at": "2026-06-27T14:21:03.418350Z",
+          "parent_root": null,
+          "primary": {
+            "type": "css",
+            "value": "main.h"
+          },
+          "root": null,
+          "source": "discovered",
+          "status": "active",
+          "status_reason": null,
+          "tertiary": null
+        },
+        "name": {
+          "discovered_at": "2026-06-27T14:21:03.418350Z",
+          "discovery_field_coverage": {},
+          "discovery_record_count": null,
+          "failure_count": 14,
+          "fallback": {
+            "type": "css",
+            "value": "main.h"
+          },
+          "last_failed_at": "2026-06-28T13:32:23.070102Z",
+          "last_verified_at": "2026-06-27T14:21:03.418350Z",
+          "parent_root": null,
+          "primary": {
+            "type": "css",
+            "value": "vm-shield"
+          },
+          "root": null,
+          "source": "discovered",
+          "status": "active",
+          "status_reason": null,
+          "tertiary": null
+        },
+        "price": {
+          "discovered_at": "2026-06-27T14:21:03.418350Z",
+          "discovery_field_coverage": {},
+          "discovery_record_count": null,
+          "failure_count": 14,
+          "fallback": null,
+          "last_failed_at": "2026-06-28T13:32:23.083756Z",
+          "last_verified_at": "2026-06-27T14:21:03.418350Z",
+          "parent_root": null,
+          "primary": {
+            "type": "css",
+            "value": "main.h"
+          },
+          "root": null,
+          "source": "discovered",
+          "status": "active",
+          "status_reason": null,
+          "tertiary": null
+        },
+        "rating": {
+          "discovered_at": "2026-06-28T13:33:21.399024Z",
+          "discovery_field_coverage": {
+            "availability": 1,
+            "description": 1,
+            "name": 1,
+            "price": 1,
+            "rating": 1,
+            "reviews_count": 1
+          },
+          "discovery_record_count": 1,
+          "failure_count": 0,
+          "fallback": {
+            "type": "css",
+            "value": "div:has([data-sku='VM-MIN-006'])"
+          },
+          "last_failed_at": null,
+          "last_verified_at": "2026-06-28T13:33:21.399024Z",
+          "parent_root": null,
+          "primary": {
+            "regex": "★+[☆]?\\s*\\(?(\\d+(\\.\\d+)?)\\s*reviews?\\)?",
+            "type": "css",
+            "value": "[data-component='eshop-product-detail'] div:has(> [data-sku])"
+          },
+          "root": null,
+          "source": "discovered",
+          "status": "active",
+          "status_reason": null,
+          "tertiary": {
+            "type": "xpath",
+            "value": "//h1/following-sibling::div[1]/text()[contains(.,'★')]"
+          }
+        },
+        "reviews_count": {
+          "discovered_at": "2026-06-27T14:21:03.418350Z",
+          "discovery_field_coverage": {},
+          "discovery_record_count": null,
+          "failure_count": 14,
+          "fallback": null,
+          "last_failed_at": "2026-06-28T13:32:23.111288Z",
+          "last_verified_at": "2026-06-27T14:21:03.418350Z",
+          "parent_root": null,
+          "primary": {
+            "type": "css",
+            "value": ".h vm-shield"
+          },
+          "root": null,
+          "source": "discovered",
+          "status": "active",
+          "status_reason": null,
+          "tertiary": null
+        },
+        "root": {
+          "discovered_at": "2026-06-27T14:21:03.418350Z",
+          "discovery_field_coverage": {},
+          "discovery_record_count": null,
+          "failure_count": 14,
+          "fallback": {
+            "type": "css",
+            "value": "main[class='h']"
+          },
+          "last_failed_at": "2026-06-28T13:32:23.124477Z",
+          "last_verified_at": "2026-06-27T14:21:03.418350Z",
+          "parent_root": null,
+          "primary": {
+            "type": "css",
+            "value": "main.h"
+          },
+          "root": null,
+          "source": "discovered",
+          "status": "active",
+          "status_reason": null,
+          "tertiary": null
+        }
+      }
+    }
+  },
+  "a3nodes": [],
+  "validation": {
+    "expected_shape": {},
+    "fixture_urls": [],
+    "summary": {}
+  },
+  "metadata": {
+    "created_at": "2026-06-28T13:33:56.012729Z",
+    "created_by": "yosoi recipe mint",
+    "domain_scope": [
+      "qscrape.dev"
+    ],
+    "name": "Product",
+    "notes": null,
+    "source_urls": [],
+    "url_patterns": [],
+    "yosoi_min": null
+  }
+}
